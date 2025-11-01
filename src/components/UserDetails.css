@@ -1,0 +1,133 @@
+.user-details {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 75vh;
+  animation: fadeIn 0.5s ease forwards;
+  transition: all 0.5s ease;
+  perspective: 1200px; /* enables 3D depth */
+}
+
+/* ----- Card Styling (with 3D hover) ----- */
+.details-card {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  padding: 30px 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transform: translateY(20px) rotateX(0deg) rotateY(0deg);
+  opacity: 0;
+  animation: slideIn 0.7s ease forwards;
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+.details-card:hover {
+  transform: rotateY(8deg) rotateX(4deg) scale(1.04);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Add a subtle glowing border when hovering */
+.details-card::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: -1;
+}
+.details-card:hover::after {
+  opacity: 0.7;
+}
+
+/* ----- Avatar (with floating effect) ----- */
+.user-avatar-large {
+  width: 140px;
+  height: 140px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+  box-shadow: 0 8px 20px rgba(0, 114, 255, 0.2);
+}
+
+.user-avatar-large:hover {
+  transform: rotateY(20deg) translateY(-6px) scale(1.1);
+  box-shadow: 0 12px 25px rgba(0, 114, 255, 0.35);
+}
+
+/* ----- Back Button (3D pop effect) ----- */
+.back-btn {
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 18px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 114, 255, 0.4);
+  transform: translateZ(0);
+}
+
+.back-btn:hover {
+  transform: translateY(-4px) scale(1.07);
+  box-shadow: 0 8px 20px rgba(0, 114, 255, 0.6);
+}
+
+/* ----- Animations ----- */
+@keyframes slideIn {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    background-color: rgba(255, 255, 255, 0);
+  }
+  to {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ----- Dark Mode ----- */
+.user-details.dark {
+  background: radial-gradient(circle at top, #1e293b, #0f172a);
+  color: #f8fafc;
+}
+
+.user-details.dark .details-card {
+  background: rgba(30, 41, 59, 0.85);
+  box-shadow: 0 10px 25px rgba(147, 51, 234, 0.3);
+  border: 1px solid rgba(147, 51, 234, 0.2);
+}
+
+.user-details.dark .details-card:hover {
+  transform: rotateY(-8deg) rotateX(4deg) scale(1.05);
+  box-shadow: 0 20px 45px rgba(147, 51, 234, 0.5);
+}
+
+.user-details.dark .details-card::after {
+  background: linear-gradient(135deg, #9333ea, #4f46e5);
+}
+
+.user-details.dark .back-btn {
+  background: linear-gradient(90deg, #9333ea, #4f46e5);
+  box-shadow: 0 4px 10px rgba(147, 51, 234, 0.4);
+}
+
+.user-details.dark .back-btn:hover {
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 8px 20px rgba(147, 51, 234, 0.6);
+}

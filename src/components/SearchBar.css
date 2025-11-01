@@ -1,0 +1,39 @@
+.search-bar-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.search-bar {
+  width: 60%;
+  max-width: 500px;
+  padding: 12px 18px;
+  border-radius: 30px;
+  border: 2px solid transparent;
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(90deg, #8e2de2, #4a00e0) border-box;
+  transition: all 0.4s ease;
+  outline: none;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #333;
+  box-shadow: 0 4px 10px rgba(142, 45, 226, 0.2);
+}
+
+.search-bar:focus {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(142, 45, 226, 0.4);
+}
+
+/* Dark mode */
+.app.dark .search-bar {
+  background: linear-gradient(#1e293b, #1e293b) padding-box,
+              linear-gradient(90deg, #9333ea, #4f46e5) border-box;
+  color: #e2e8f0;
+  box-shadow: 0 4px 10px rgba(147, 51, 234, 0.3);
+}
+
+.app.dark .search-bar:focus {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(147, 51, 234, 0.5);
+}

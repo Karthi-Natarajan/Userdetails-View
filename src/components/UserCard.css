@@ -1,0 +1,52 @@
+.user-card {
+  background: rgba(255,255,255,0.04);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: default;
+}
+
+.user-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+}
+
+.avatar-wrap { display:flex; justify-content:center; margin-bottom:8px; }
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgba(168, 85, 247, 0.9);
+  box-shadow: 0 0 14px rgba(168,85,247,0.15);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  will-change: transform;
+}
+
+/* gentle pulse animation for animated GIFs */
+.avatar {
+  animation: pulse 3.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% { transform: translateY(0) scale(1); filter: saturate(1); }
+  50% { transform: translateY(-6px) scale(1.02); filter: saturate(1.06); }
+  100% { transform: translateY(0) scale(1); filter: saturate(1); }
+}
+
+.username { font-weight:700; margin:6px 0 2px; }
+.company { color: rgba(255,255,255,0.65); font-size:0.9rem; margin-bottom:10px; }
+
+.view-btn {
+  background: linear-gradient(90deg,#7c4dff,#c084fc);
+  color:white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.view-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(124,77,255,0.24); }
